@@ -29,7 +29,14 @@ parseDinar('١٬٢٥٠٬٠٠٠ د.ع'); // 1250000
 parseDinar('1.500');         // null: could be 1.5 or 1500
 ```
 
-Group an amount while the user types, with Arabic or Latin digits:
+`DinarField` groups the amount while the user types, with Arabic or Latin
+digits, and writes it in words underneath:
+
+```dart
+DinarField(onChanged: (amount) => total = amount)
+```
+
+To use your own `TextField`, add the formatter to it:
 
 ```dart
 TextField(
@@ -59,6 +66,18 @@ splitIntoNotes(31250); // {25000: 1, 5000: 1, 1000: 1, 250: 1}
 ```
 
 `roundToCash` uses 250 dinars, the smallest banknote. Pass `step` to change it.
+
+`CashCounter` counts a drawer at the end of a shift, note by note, and shows how
+much is missing or extra:
+
+```dart
+CashCounter(
+  expected: 500000,
+  onChanged: (counts) => counted = sumNotes(counts),
+)
+```
+
+Pass `labels: CashCounterLabels.english`, or your own, to change the language.
 
 ## Mobile numbers
 

@@ -27,19 +27,18 @@ class ExamplePage extends StatefulWidget {
 }
 
 class _ExamplePageState extends State<ExamplePage> {
-  final _amount = TextEditingController(text: '1,250,300');
+  int? _amount = 1250300;
   final _mobile = TextEditingController(text: '٠٧٧٠١٢٣٤٥٦٧');
 
   @override
   void dispose() {
-    _amount.dispose();
     _mobile.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final amount = parseDinar(_amount.text);
+    final amount = _amount;
     final mobile = IraqiMobile.tryParse(_mobile.text);
     return Scaffold(
       appBar: AppBar(title: const Text('iraqi_kit')),
@@ -49,16 +48,9 @@ class _ExamplePageState extends State<ExamplePage> {
           child: ListView(
             padding: const EdgeInsets.all(24),
             children: [
-              TextField(
-                controller: _amount,
-                keyboardType: TextInputType.number,
-                inputFormatters: [DinarInputFormatter()],
-                decoration: const InputDecoration(
-                  labelText: 'المبلغ',
-                  suffixText: 'د.ع',
-                  border: OutlineInputBorder(),
-                ),
-                onChanged: (_) => setState(() {}),
+              DinarField(
+                initialAmount: _amount,
+                onChanged: (amount) => setState(() => _amount = amount),
               ),
               if (amount != null) ..._amountResults(amount),
               const SizedBox(height: 32),
@@ -77,6 +69,16 @@ class _ExamplePageState extends State<ExamplePage> {
                 _Result('للعرض', mobile.formatted, ltr: true),
                 _Result('الشركة', mobile.operator?.name ?? 'غير معروفة'),
               ],
+              const SizedBox(height: 32),
+              Text(
+                'عد الصندوق',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 8),
+              const CashCounter(
+                expected: 500000,
+                initialCounts: {50000: 6, 25000: 5, 10000: 7, 1000: 4, 250: 3},
+              ),
             ],
           ),
         ),
@@ -92,7 +94,6 @@ class _ExamplePageState extends State<ExamplePage> {
         .join('، ');
     return [
       _Result('بالأرقام العربية', formatDinar(amount, arabicDigits: true)),
-      _Result('كتابةً', dinarInWords(amount, invoice: true)),
       _Result('نقدًا', formatDinar(cash)),
       if (notes.isNotEmpty) _Result('الأوراق', notes),
     ];

@@ -1,6 +1,6 @@
 name: iraqi_kit
 description: Iraqi dinar formatting, parsing, live input, amounts in Arabic words, cash rounding, and Iraqi mobile numbers for Flutter apps.
-version: 0.1.0
+version: 0.2.0
 repository: https://github.com/hsusony/iraqi_kit
 topics: [iraq, arabic, currency, pos, phone]
 

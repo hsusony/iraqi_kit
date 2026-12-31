@@ -53,3 +53,7 @@ Map<int, int> splitIntoNotes(int amount) {
   }
   return counts;
 }
+
+/// Adds up [counts], given as note → count.
+int sumNotes(Map<int, int> counts) =>
+    counts.entries.fold(0, (sum, e) => sum + e.key * e.value);
